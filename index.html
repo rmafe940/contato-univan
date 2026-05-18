@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato UniVan</title>
+
+  <!-- Fonte e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Link para o seu arquivo CSS externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- TOPO -->
+  <div class="top-box">
+    <h2>Entre em Contato</h2>
+
+    <div class="search-box">
+      <i class="fa fa-search"></i>
+      <input id="search" type="text" placeholder="Buscar contato...">
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-type="todos">Todos</button>
+      <button class="filter" data-type="Motorista">Motoristas</button>
+      <button class="filter" data-type="Responsável">Pais/Alunos</button>
+    </div>
+  </div>
+
+  <!-- CONTATOS -->
+  <div class="contacts" id="list"></div>
+
+  <!-- SUPORTE COMPLETO -->
+  <div class="support">
+    <h3>Suporte UniVan</h3>
+
+    <input class="input" id="nome" placeholder="Seu nome">
+    <input class="input" id="email" placeholder="Seu email">
+
+    <select class="input" id="assunto">
+      <option value="">Selecione o assunto</option>
+      <option value="Dúvida">Dúvida</option>
+      <option value="Problema">Problema</option>
+      <option value="Sugestão">Sugestão</option>
+    </select>
+
+    <textarea class="input" id="msg" placeholder="Mensagem"></textarea>
+    <button class="send" onclick="enviar()">Enviar mensagem</button>
+  </div>
+
+</div>
+
+<script>
+// Array que vai guardar os dados vindos do JSON
+let data = []; 
+let filtro = "todos";
+
+// Função para buscar os dados do arquivo dados.json
+async function carregarDados() {
+  try {
+    const resposta = await fetch('dados.json');
+    const json = await resposta.json();
+    data = json.contatos; // Armazena a lista de contatos do JSON
+    render(); // Renderiza a tela após carregar
+  } catch (erro) {
+    console.error("Erro ao carregar o arquivo JSON:", erro);
+  }
+}
+
+function render() {
+  const list = document.getElementById("list");
+  const search = document.getElementById("search").value.toLowerCase();
+
+  list.innerHTML = "";
+
+  data
+    .filter(c => {
+      return (filtro === "todos" || c.tipo === filtro) &&
+             c.nome.toLowerCase().includes(search);
+    })
+    .forEach(c => {
+      // Pega a primeira letra do nome para o avatar
+      const primeiraLetra = c.nome.charAt(0);
+      
+      // Limpa o número de telefone removendo parênteses, espaços e traços para os botões de ação
+      const telLimpo = c.telefone.replace(/\D/g, '');
+
+      list.innerHTML += `
+        <div class="card">
+          <div class="left">
+            <div class="avatar">${primeiraLetra}</div>
+            <div class="info">
+              <h3>${c.nome}</h3>
+              <span>${c.tipo} • ${c.bairro} → ${c.faculdade}</span>
+              <p>${c.telefone}</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn call" onclick="window.location.href='tel:${telLimpo}'">📞</button>
+            <button class="btn chat" onclick="whats('${telLimpo}')">💬</button>
+          </div>
+        </div>
+      `;
+    });
+}
+
+function whats(num) {
+  window.open(`https://wa.me/55${num}`, "_blank");
+}
+
+// Configuração dos filtros de clique
+document.querySelectorAll(".filter").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    filtro = btn.dataset.type;
+    render();
+  }
+});
+
+// Evento de busca por digitação
+document.getElementById("search").addEventListener("input", render);
+
+// Envio do formulário de suporte
+function enviar() {
+  const nome = document.getElementById("nome").value;
+  const email = document.getElementById("email").value;
+  const assunto = document.getElementById("assunto").value;
+  const msg = document.getElementById("msg").value;
+
+  if (!nome || !email || !assunto || !msg) {
+    alert("Preencha todos os campos!");
+    return;
+  }
+
+  alert("Mensagem enviada com sucesso!");
+
+  document.getElementById("nome").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("assunto").value = "";
+  document.getElementById("msg").value = "";
+}
+
+// Inicializa o app buscando os dados do arquivo JSON
+carregarDados();
+</script>
+</body>
+</html> 

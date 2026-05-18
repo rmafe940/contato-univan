@@ -1,0 +1,60 @@
+{
+  "contatos": [
+    {
+      "nome": "João Silva",
+      "tipo": "Motorista",
+      "bairro": "Castelo",
+      "faculdade": "PUC Minas",
+      "telefone": "(31) 98716-4321"
+    },
+    {
+      "nome": "Maria Santos",
+      "tipo": "Responsável",
+      "bairro": "Centro",
+      "faculdade": "UFMG",
+      "telefone": "(31) 99876-5432"
+    },
+    {
+      "nome": "Carlos Oliveira",
+      "tipo": "Motorista",
+      "bairro": "Savassi",
+      "faculdade": "Newton Paiva",
+      "telefone": "(31) 97564-3210"
+    },
+    {
+      "nome": "Ana Costa",
+      "tipo": "Responsável",
+      "bairro": "Lourdes",
+      "faculdade": "PUC Minas",
+      "telefone": "(31) 96543-2109"
+    },
+    {
+      "nome": "Pedro Alves",
+      "tipo": "Motorista",
+      "bairro": "Funcionários",
+      "faculdade": "UFMG",
+      "telefone": "(31) 95432-1098"
+    },
+    {
+      "nome": "Juliana Ferreira",
+      "tipo": "Responsável",
+      "bairro": "Belvedere",
+      "faculdade": "UNA",
+      "telefone": "(31) 94321-0987"
+    },
+    {
+      "nome": "Roberto Lima",
+      "tipo": "Motorista",
+      "bairro": "Pampulha",
+      "faculdade": "UFMG",
+      "telefone": "(31) 93210-9876"
+    },
+    {
+      "nome": "Fernanda Souza",
+      "tipo": "Responsável",
+      "bairro": "Serra",
+      "faculdade": "Newton Paiva",
+      "telefone": "(31) 92109-8765"
+    }
+  ]
+}
